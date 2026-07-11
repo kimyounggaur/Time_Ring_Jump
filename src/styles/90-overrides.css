@@ -1,0 +1,16 @@
+@layer overrides {
+  [data-motion="minimal"] .fx-decorative-loop,
+  [data-motion="minimal"] .fx-pulse-soft,
+  [data-motion="minimal"] .fx-float {
+    animation: none;
+  }
+
+  [data-motion="minimal"] .ui-button:active {
+    transform: none;
+  }
+
+  [data-motion="reduced"] .fx-shake-x,
+  [data-motion="minimal"] .fx-shake-x {
+    animation-name: fx-fade;
+  }
+}

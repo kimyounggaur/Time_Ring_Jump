@@ -1,0 +1,240 @@
+@layer tokens {
+  :root {
+    --color-canvas: #fff9ed;
+    --color-stage: #f6eedc;
+    --color-stage-strong: #ead1a6;
+    --color-surface-1: #ffffff;
+    --color-surface-2: #fff3d8;
+    --color-surface-3: #e7f5ef;
+    --color-ink-strong: #25283d;
+    --color-ink-normal: #4b5068;
+    --color-ink-muted: #71778f;
+    --color-ink-warm: #6c4d33;
+    --color-outline: #d7ccb9;
+    --color-outline-strong: #9e8060;
+    --color-primary: #d85f4f;
+    --color-primary-pressed: #9f4139;
+    --color-secondary: #278a86;
+    --color-secondary-pressed: #176461;
+    --color-accent: #ffb84d;
+    --color-success: #248a57;
+    --color-warning: #a96200;
+    --color-danger: #c84343;
+    --color-focus: #1769e0;
+    --color-overlay: rgb(22 24 38 / 62%);
+    --color-paper-speckle: rgb(70 60 50 / 7%);
+    --material-wood-light: #9b6c45;
+    --material-wood-dark: #6f4d32;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-xl: 1.75rem;
+    --radius-pill: 999px;
+
+    --shadow-1: 0 2px 6px rgb(54 45 35 / 12%);
+    --shadow-2: 0 6px 14px rgb(54 45 35 / 16%);
+    --shadow-3: 0 12px 28px rgb(32 29 36 / 22%);
+    --shadow-stage: 0 18px 60px rgb(72 53 35 / 16%);
+    --shadow-inset: inset 0 1px 0 rgb(255 255 255 / 68%);
+
+    --motion-instant: 80ms;
+    --motion-fast: 140ms;
+    --motion-normal: 220ms;
+    --motion-slow: 360ms;
+    --motion-scene: 520ms;
+    --motion-loop-short: 3s;
+    --motion-loop-long: 6s;
+    --motion-scale: 1;
+
+    --ease-linear: linear;
+    --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ease-spring-soft: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+
+    --distance-xs: 2px;
+    --distance-sm: 4px;
+    --distance-md: 8px;
+    --distance-lg: 16px;
+
+    --z-canvas: 0;
+    --z-world-overlay: 10;
+    --z-hud: 20;
+    --z-controls: 30;
+    --z-toast: 40;
+    --z-sheet: 50;
+    --z-dialog: 60;
+    --z-debug: 100;
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+    --font-tabular: "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  [data-game-theme="beat-ring"] {
+    --theme-primary: #d85f4f;
+    --theme-primary-pressed: #9f4139;
+    --theme-secondary: #278a86;
+    --theme-secondary-pressed: #176461;
+    --theme-accent: #f5b64d;
+    --theme-surface: #fff8e8;
+    --theme-glow: rgb(216 95 79 / 28%);
+  }
+
+  [data-game-theme="measure-recipe"] {
+    --theme-primary: #e8864a;
+    --theme-accent: #ffd166;
+    --theme-surface: #fff2df;
+    --theme-glow: rgb(232 134 74 / 28%);
+  }
+
+  [data-game-theme="rest-forest"] {
+    --theme-primary: #3f8f67;
+    --theme-accent: #bde27f;
+    --theme-surface: #edf7e9;
+    --theme-glow: rgb(63 143 103 / 26%);
+  }
+
+  [data-game-theme="division-rocket"] {
+    --theme-primary: #5167d8;
+    --theme-accent: #ff8a4c;
+    --theme-surface: #eef1ff;
+    --theme-glow: rgb(81 103 216 / 30%);
+  }
+
+  [data-game-theme="synco-punch"] {
+    --theme-primary: #c65364;
+    --theme-accent: #ffd15f;
+    --theme-surface: #fff0f2;
+    --theme-glow: rgb(198 83 100 / 26%);
+  }
+
+  [data-game-theme="tempo-train"] {
+    --theme-primary: #3e6b86;
+    --theme-accent: #e2a64b;
+    --theme-surface: #edf5f8;
+    --theme-glow: rgb(62 107 134 / 26%);
+  }
+
+  [data-game-theme="dynamic-umbrella"] {
+    --theme-primary: #5f6fc7;
+    --theme-accent: #74c7ec;
+    --theme-surface: #eef4ff;
+    --theme-glow: rgb(95 111 199 / 26%);
+  }
+
+  [data-game-theme="pitch-stairs"] {
+    --theme-primary: #4f8dca;
+    --theme-accent: #ffcc66;
+    --theme-surface: #eff7ff;
+    --theme-glow: rgb(79 141 202 / 25%);
+  }
+
+  [data-game-theme="semitone-canyon"] {
+    --theme-primary: #95684f;
+    --theme-accent: #f1c76d;
+    --theme-surface: #fff3e4;
+    --theme-glow: rgb(149 104 79 / 24%);
+  }
+
+  [data-game-theme="accidental-canyon"] {
+    --theme-primary: #6b72b8;
+    --theme-accent: #8ee1d3;
+    --theme-surface: #f0f2ff;
+    --theme-glow: rgb(107 114 184 / 25%);
+  }
+
+  [data-game-theme="major-garden"] {
+    --theme-primary: #559a5f;
+    --theme-accent: #ffd56a;
+    --theme-surface: #eff9eb;
+    --theme-glow: rgb(85 154 95 / 25%);
+  }
+
+  [data-game-theme="minor-cave"] {
+    --theme-primary: #6357a7;
+    --theme-accent: #9ad7dc;
+    --theme-surface: #f1effa;
+    --theme-glow: rgb(99 87 167 / 25%);
+  }
+
+  [data-game-theme="key-signature-stars"] {
+    --theme-primary: #536bc7;
+    --theme-accent: #ffd166;
+    --theme-surface: #eef2ff;
+    --theme-glow: rgb(83 107 199 / 26%);
+  }
+
+  [data-game-theme="interval-tennis"] {
+    --theme-primary: #3f9b88;
+    --theme-accent: #ffbf5f;
+    --theme-surface: #edf8f5;
+    --theme-glow: rgb(63 155 136 / 24%);
+  }
+
+  [data-game-theme="chord-forge"] {
+    --theme-primary: #b95b46;
+    --theme-accent: #f6c85f;
+    --theme-surface: #fff1e7;
+    --theme-glow: rgb(185 91 70 / 26%);
+  }
+
+  [data-game-theme="inversion-maze"] {
+    --theme-primary: #6a78a8;
+    --theme-accent: #cab6ff;
+    --theme-surface: #f2f3fb;
+    --theme-glow: rgb(106 120 168 / 24%);
+  }
+
+  [data-game-theme="function-magic"] {
+    --theme-primary: #7d60b7;
+    --theme-accent: #ffe073;
+    --theme-surface: #f6f0ff;
+    --theme-glow: rgb(125 96 183 / 24%);
+  }
+
+  [data-game-theme="cadence-boss"] {
+    --theme-primary: #9d4d65;
+    --theme-accent: #ffcf77;
+    --theme-surface: #fff0f3;
+    --theme-glow: rgb(157 77 101 / 25%);
+  }
+
+  [data-game-theme="repeat-tower"] {
+    --theme-primary: #486f9f;
+    --theme-accent: #f4c15e;
+    --theme-surface: #edf4fb;
+    --theme-glow: rgb(72 111 159 / 24%);
+  }
+
+  [data-game-theme="chord-relay"] {
+    --theme-primary: #4d8a73;
+    --theme-accent: #f5bc5b;
+    --theme-surface: #edf8f2;
+    --theme-glow: rgb(77 138 115 / 24%);
+  }
+
+  [data-motion="reduced"] {
+    --motion-scale: 0.6;
+    --motion-loop-short: 4.5s;
+    --motion-loop-long: 8s;
+  }
+
+  [data-motion="minimal"] {
+    --motion-scale: 0;
+    --motion-loop-short: 1ms;
+    --motion-loop-long: 1ms;
+  }
+}

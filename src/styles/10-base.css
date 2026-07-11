@@ -1,0 +1,109 @@
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+  }
+}
+
+@layer base {
+  :root {
+    color: var(--color-ink-strong);
+    background: var(--color-stage);
+    font-family: var(--font-body);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-width: 320px;
+    background:
+      radial-gradient(circle at 12% 18%, rgb(245 199 113 / 18%), transparent 26rem),
+      radial-gradient(circle at 88% 20%, rgb(65 155 140 / 12%), transparent 24rem),
+      var(--color-stage);
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.54;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin-top: 0;
+  }
+
+  h1 {
+    margin-bottom: 0;
+    font-size: clamp(1.45rem, 5vw, 1.8rem);
+    line-height: 1.05;
+  }
+
+  h2 {
+    margin-bottom: var(--space-2);
+    font-size: clamp(1rem, 4vw, 1.18rem);
+    line-height: 1.24;
+  }
+
+  canvas {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto;
+    }
+
+    :root {
+      --motion-scale: 0;
+      --motion-loop-short: 1ms;
+      --motion-loop-long: 1ms;
+    }
+
+    .fx-decorative-loop {
+      animation: none;
+    }
+
+    .fx-scene-transition {
+      animation-duration: var(--motion-instant);
+      transform: none;
+    }
+
+    .fx-judgement {
+      animation-duration: var(--motion-fast);
+      transform: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 3px solid Highlight;
+    }
+  }
+}
