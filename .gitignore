@@ -7,3 +7,5 @@ dist/
 .playwright-cli/
 .codex-dev-server.*.log
 *.tsbuildinfo
+
+.vercel/
