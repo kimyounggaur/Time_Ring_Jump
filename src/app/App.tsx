@@ -1,6 +1,5 @@
-import { Pause, Play, Power, Volume2 } from "lucide-react";
+import { Pause, Star } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { JumpButton } from "../components/JumpButton";
 import { LevelPicker } from "../components/LevelPicker";
 import { MeterQuiz } from "../components/MeterQuiz";
 import { MotionLab } from "../components/MotionLab";
@@ -253,7 +252,30 @@ export default function App() {
   }, [stopClock]);
 
   const canStart = audioReady && (phase === "ready" || phase === "result" || phase === "quiz");
-  const startButtonLabel = phase === "demo" ? "시범 듣는 중" : phase === "playing" ? "연주 중" : "시범 후 시작";
+  const actionLabel = !audioReady
+    ? "오디오 준비"
+    : phase === "demo"
+      ? "시범 듣는 중"
+      : phase === "playing"
+        ? "점프"
+        : phase === "quiz"
+          ? "문제 확인 중"
+          : phase === "result"
+            ? "다시 듣기"
+            : "시범 후 시작";
+  const actionGlyph = !audioReady ? "♪" : phase === "playing" ? "✦" : "▶";
+  const actionDisabled = phase === "demo" || phase === "quiz";
+  const handleMainAction = () => {
+    if (!audioReady) {
+      void unlockAudio();
+      return;
+    }
+    if (phase === "playing") {
+      handleJump();
+      return;
+    }
+    if (canStart) startDemoThenPlay();
+  };
   const feedbackClass = latestFeedback
     ? `fx-judgement is-${latestFeedback.judgement.toLowerCase()}`
     : "";
@@ -262,12 +284,16 @@ export default function App() {
     <main className="l-app-shell page-game-shell" data-game-theme="beat-ring" data-motion={lowSensory ? "minimal" : motionMode}>
       <section className="ui-card game-frame" aria-label="박자 고리 점프 게임">
         <header className="game-topbar">
-          <div>
-            <p className="ui-eyebrow">멜로디아 리듬 어드벤처</p>
-            <h1>박자 고리 점프</h1>
+          <h1 className="sr-only">박자 고리 점프</h1>
+          <div className="game-progress" aria-label={`${level.title}, ${meterLabel(level.meter)}, ${level.bpm} BPM`}>
+            <span className="game-progress__crest" aria-hidden="true">
+              <Star fill="currentColor" size={23} strokeWidth={1.7} />
+            </span>
+            <span className="game-progress__track" aria-hidden="true"><i /></span>
           </div>
           <button
-            className="ui-icon-button"
+            aria-label="일시정지"
+            className="ui-icon-button game-pause-button"
             disabled={phase !== "playing" && phase !== "demo"}
             onClick={() => {
               stopClock();
@@ -280,10 +306,13 @@ export default function App() {
           </button>
         </header>
 
-        <div className="game-hud">
-          <span>{level.title}</span>
-          <span>{meterLabel(level.meter)}</span>
-          <span>{level.bpm} BPM</span>
+        <div className="game-hud" aria-label={`${meterLabel(level.meter)} 박자 안내`}>
+          <div className="music-plate" aria-hidden="true">
+            <span>♫</span><b /><span>♪</span><b /><span>♫</span><b /><span>♪</span>
+          </div>
+          <div className="beat-plate" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
+          </div>
         </div>
 
         <div className="game-canvas-wrap">
@@ -296,23 +325,25 @@ export default function App() {
         </div>
 
         <div className="game-control-deck fx-enter-up">
-          {!audioReady ? (
-            <button className="ui-button ui-button--compact" onClick={unlockAudio} type="button">
-              <Power aria-hidden="true" size={18} />
-              오디오 준비
-            </button>
-          ) : (
-            <button
-              className="ui-button ui-button--compact"
-              disabled={!canStart}
-              onClick={startDemoThenPlay}
-              type="button"
-            >
-              {phase === "playing" || phase === "demo" ? <Volume2 aria-hidden="true" size={18} /> : <Play aria-hidden="true" size={18} />}
-              {startButtonLabel}
-            </button>
-          )}
-          <JumpButton disabled={!audioReady || phase === "quiz" || phase === "result"} label="점프" onJump={handleJump} />
+          <button
+            aria-label={actionLabel}
+            className="game-action-button"
+            data-state={phase}
+            disabled={actionDisabled}
+            onKeyDown={(event) => {
+              if (event.code === "Space" || event.code === "Enter") {
+                event.preventDefault();
+                event.stopPropagation();
+                handleMainAction();
+              }
+            }}
+            onPointerDown={handleMainAction}
+            type="button"
+          >
+            <span aria-hidden="true">{actionGlyph}</span>
+            <span className="sr-only">{actionLabel}</span>
+          </button>
+          <p className="game-action-hint" aria-live="polite">{actionLabel}</p>
         </div>
 
         {phase === "quiz" ? (

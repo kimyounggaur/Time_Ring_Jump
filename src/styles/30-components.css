@@ -1,11 +1,12 @@
 @layer components {
   .ui-card {
     position: relative;
-    border: 1px solid var(--color-outline);
-    border-radius: var(--radius-md);
+    border: 1px solid rgb(143 105 39 / 68%);
+    border-radius: var(--radius-lg);
     background:
-      linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(255 249 237 / 96%));
-    box-shadow: var(--shadow-2), var(--shadow-inset);
+      linear-gradient(115deg, rgb(255 255 255 / 60%), transparent 38%),
+      linear-gradient(180deg, #fffaf0, #f5e4c1);
+    box-shadow: 0 2px 0 rgb(255 252 237 / 88%) inset, 0 0 0 3px rgb(255 244 216 / 85%) inset, var(--shadow-2);
     overflow: clip;
   }
 
@@ -32,13 +33,13 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    border: 1px solid var(--theme-primary-pressed);
-    border-radius: var(--radius-md);
+    border: 2px solid var(--color-gold-dark);
+    border-radius: var(--radius-pill);
     color: var(--color-canvas);
     font-weight: 900;
     padding: 0 var(--space-4);
-    background: var(--theme-primary);
-    box-shadow: 0 5px 0 var(--theme-primary-pressed), 0 8px 14px var(--theme-glow);
+    background: linear-gradient(180deg, #ed8673, var(--theme-primary));
+    box-shadow: 0 4px 0 var(--theme-primary-pressed), 0 8px 14px var(--theme-glow), 0 0 0 2px var(--color-gold-light) inset;
     transform: translateY(0);
     transition:
       transform calc(var(--motion-instant) * max(var(--motion-scale), 0.3)) var(--ease-standard),
@@ -69,9 +70,9 @@
 
   .ui-button--secondary {
     color: var(--color-ink-strong);
-    border-color: var(--color-stage-strong);
-    background: var(--color-surface-2);
-    box-shadow: 0 4px 0 var(--color-stage-strong), var(--shadow-1);
+    border-color: var(--color-gold-dark);
+    background: linear-gradient(180deg, #fff6dd, #e7c887);
+    box-shadow: 0 4px 0 var(--color-gold-dark), 0 0 0 2px var(--color-gold-light) inset, var(--shadow-1);
   }
 
   .ui-button--jump {
@@ -95,11 +96,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgb(82 61 39 / 18%);
-    border-radius: var(--radius-md);
+    border: 2px solid var(--color-gold-dark);
+    border-radius: var(--radius-pill);
     color: var(--color-ink-strong);
-    background: rgb(255 255 255 / 66%);
-    box-shadow: var(--shadow-1), var(--shadow-inset);
+    background:
+      radial-gradient(circle at 35% 28%, #fffbe9 0 8%, transparent 9%),
+      linear-gradient(145deg, #fff6df, #d8b673);
+    box-shadow: 0 3px 0 rgb(105 71 23 / 50%), 0 0 0 3px rgb(255 237 193 / 80%) inset, var(--shadow-1);
   }
 
   .ui-eyebrow {
@@ -119,11 +122,11 @@
 
   .ui-choice-button {
     min-height: 3rem;
-    border: 1px solid rgb(94 71 44 / 18%);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-pill);
     color: var(--color-ink-strong);
     font-weight: 900;
-    background: var(--color-canvas);
+    background: linear-gradient(180deg, #fffdf4, #f0d8a7);
   }
 
   .ui-choice-button.is-picked {

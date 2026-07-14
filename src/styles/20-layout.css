@@ -3,10 +3,10 @@
     min-height: 100vh;
     min-height: 100dvh;
     display: grid;
-    grid-template-columns: minmax(320px, 430px) minmax(280px, 360px);
+    grid-template-columns: minmax(320px, 460px) minmax(280px, 330px);
     justify-content: center;
-    gap: var(--space-5);
-    padding: calc(var(--space-5) + var(--safe-top)) var(--space-5) calc(var(--space-5) + var(--safe-bottom));
+    gap: clamp(1rem, 3vw, 2.25rem);
+    padding: calc(var(--space-5) + var(--safe-top)) max(var(--space-4), env(safe-area-inset-right)) calc(var(--space-5) + var(--safe-bottom));
   }
 
   .l-side-panel {
@@ -14,6 +14,7 @@
     flex-direction: column;
     gap: var(--space-3);
     align-self: start;
+    padding-top: var(--space-3);
   }
 
   .l-stack {
